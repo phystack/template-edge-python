@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Build & Syntax Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "yarn"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Node dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Check JS script syntax
+        run: node --check scripts/init-settings.js
+
+      - name: Build schema and bundle
+        run: |
+          yarn devbuild
+          test -s build/schema.json
+          test -s build/app.py
+          test -s build/requirements.txt
+
+      - name: Python syntax check
+        run: python -m py_compile src/app.py
+
+      - name: Validate JSON files
+        run: |
+          python -m json.tool package.json > /dev/null
+          python -m json.tool settings.json > /dev/null
+          python -m json.tool build/schema.json > /dev/null
