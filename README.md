@@ -1,5 +1,8 @@
 # template-edge-python
 
+[![CI](https://github.com/phystack/template-edge-python/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/phystack/template-edge-python/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Starter template for scaffolding new Python edge apps on the PhyStack platform.
 
 ## Overview
