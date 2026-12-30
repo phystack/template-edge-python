@@ -13,7 +13,7 @@
   "devDependencies": {
     "@phystack/cli": "^6.2.0",
     "@phystack/ts-schema": "^5.1.0",
-    "typescript": "~5.9.3"
+    "typescript": "~7.1.2"
   },
   "scripts": {
     "predev": "node scripts/init-settings.js",
